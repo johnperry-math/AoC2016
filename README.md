@@ -1,2 +1,161 @@
-# AoC2016
-2016 Advent of Code in Ada
+# Advent of Code 2016 in Ada
+
+[<img src="ada_logo.svg" width="200">](ada_logo.svg)
+
+Because 8 years (out-of-order) of pain and suffering aren't enough. :grin: The Easter Bunny has stolen the stars that power Santa's sleigh,
+and it's our duty to restore them to their rightful place in the sky!
+
+I thought [Day 1 of the 2023 Advent of Code](https://github.com/johnperry-math/AoC2023#day-1-trebuchet)
+had the most entertaining paragraph I could recall,
+but Day 1 of AoC2016 is far better,
+**simply because it calls out the Easter Bunny for the bad dood he is**:
+
+> Santa's sleigh uses a very high-precision clock to guide its movements, and the clock's oscillator is regulated by stars. Unfortunately, the stars have been stolen... by the Easter Bunny. To save Christmas, Santa needs you to retrieve all fifty stars by December 25th.
+
+* Problems in order of appearance
+  * 🚕 [Day 1](#-day-1-no-time-for-a-taxicab): No Time for a Taxicab
+  * 🚽 [Day 2](#-day-2-bathroom-security): Bathroom Security
+  * ◀️ [Day 3](#️-day-3-squares-with-three-sides): Squares With Three Sides
+  * 📋 [Day 4](#-day-4-security-through-obscurity): Security Through Obscurity
+  * ♟️ [Day 5](#️-day-5-how-about-a-nice-game-of-chess): How About a Nice Game of Chess?
+  
+
+## Problems in order of appearance
+
+### 🚕 Day 1: No Time for a Taxicab
+
+The elves drop you off near Easter Bunny Headquarters,
+and you have to find your way there.
+
+In part 1, you count the number of blocks to the HQ.
+
+In part 2, you count the number of blocks to the HQ,
+which is actually **the first location you visit twice**.
+
+#### Unusual tools
+
+* Manhattan / taxicab distance
+
+#### Experience
+
+Quite easy, though I got part 2 wrong the first time
+because I misunderstood the directions.
+The first location you visit twice turns out to be
+between end points of the directions.
+This becomes clear if you try the example.
+
+### 🚽 Day 2: Bathroom Security
+
+You left in such a rush that you have to use the bathroom!
+(I've always wondered why books and movies never seem to consider this.)
+
+In part 1, you follow instructions on how to move your hand
+across a keypad that looks like this:
+```text
+   1 2 3
+   4 5 6
+   7 8 9
+```
+
+In part 2, you arrive at the bathroom and find that
+it actually looks like this:
+```text
+       1
+     2 3 4
+   5 6 7 8 9
+     A B C
+       D
+```
+(Until now you were walking there and imagining the keypad.)
+
+#### Unusual tools
+
+* Manhattan / taxicab distace again
+  (to ensure the position you would move to is correct).
+
+#### Experience
+
+I think the only hard part was to get the code to compile.
+
+### ◀️ Day 3: Squares With Three Sides
+
+The walls in a certain room are covered with rows of 3 numbers.
+
+In part 1, you determine how many of the rows specify a valid triangle.
+
+In part 2, you determine how many non-adjacent groups of three numbers **in a column**
+specify a valid triangle.
+
+I have no idea why it's called "Squares With Three Sides",
+unless perhaps the 6 triangles are arranged as a square
+with three numbers in each dimension.
+
+#### Unusual tools
+
+None in particular.
+
+#### Experience
+
+I got part 2 wrong the first time because I skipped forward 9 positions
+after rearranging 3 rows.
+I needed to skip forward **3** positions.
+The 9 came into my head because there were 9 numbers on the row,
+but I'm not storing the numbers in a straight list;
+I'm storing them in groups of 3.
+
+### 📋 Day 4: Security Through Obscurity
+
+You have to decrypt a list of rooms.
+The list is full of decoy data: rooms that aren't real.
+
+In part 1, you sum the sector numbers of the real rooms.
+
+In part 2, you decrypt the remaining rooms and identify the one storing the stolen stars.
+
+#### Unusual tools
+
+See _Experience_.
+
+#### Experience
+
+The only trouble I had with this puzzle was in part 2:
+hundreds of rooms remained _even after removing decoy rooms_.
+While examining them, I noticed two things:
+1. The room names were hilarious.
+   I'm telling you, **the Easter Bunny is a bad dood!**
+2. Room names used a small, fixed number of words.
+   The first one was always a choice from 16 words
+   such as "international", "unstable", or "biohazardous".
+
+Pruning rooms that started with those 16 words left only one room.
+(Again, I was already pruning the decoy rooms.)
+The room's name makes it obvious that that's the one you want.
+
+### ♟️ Day 5: How About a Nice Game of Chess?
+
+You have come to a security door.
+You have to generate its 8-character password by iterating an MD5 hash
+across the door ID adjoined with an integer index,
+starting from 0.
+Only "interesting" hashes give information on the password.
+A hash is interesting if its first 5 characters are all '0'.
+
+I _think_ the puzzle title is a reference to the 1980s film _War Games_,
+where an AI offers a hacker to play chess.
+Otherwise, there's nothing chess-related in the puzzle.
+
+#### Unusual tools
+
+* Copied & pasted my implementation of the MD5 algorithm
+  from Day 4 of the 2015 Advent of Code.
+
+#### Experience
+
+Brute force implementation; thank God I had that implementation in 2015.
+In 2018 I used GNATColl's implementation,
+but I'm glad I had my own version to fall back on.
+
+One observation that the puzzle was silent about (!!!):
+interesting hashes can sometimes try to overwrite
+characters you've already discovered.
+**That's a bad thing**; don't overwrite those characters.
