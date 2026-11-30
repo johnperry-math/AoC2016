@@ -18,6 +18,8 @@ but Day 1 of AoC2016 is far better,
   * ◀️ [Day 3](#️-day-3-squares-with-three-sides): Squares With Three Sides
   * 📋 [Day 4](#-day-4-security-through-obscurity): Security Through Obscurity
   * ♟️ [Day 5](#️-day-5-how-about-a-nice-game-of-chess): How About a Nice Game of Chess?
+  * 🔊 [Day 6](#-day-6-signals-and-noise): Signals and Noise
+  * 🖧 [Day 7](#-day-7-internet-protocol-version-7): Internet Protocol Version 7
   
 
 ## Problems in order of appearance
@@ -179,3 +181,33 @@ Nothing in particular.
 Pretty easy; nothing major to report, except that
 after the example, I expected the puzzle to turn into a real word,
 rather than gibberish.
+
+
+### 🖧 Day 7: Internet Protocol Version 7
+
+You compile a list of "IPv7" network addresses in use at the headquarters
+and decide to analyze their capabilities.
+
+In part 1, you determine which addresses support "TLS" (Transport-Layer Snooping),
+which has ABBA (Autonomous Bridge Bypass Annotation). Basically,
+a 4-character palindrome (not all the same characters) outside brackets,
+and no such palindrome inside brackets.
+
+In part 2, you determine which addresses support "SSL" (Super-Secret Listening),
+which has ABA (Area-Broadcast Accessor) outside brackets and
+a corresponding BAB (Byte Allocation Block) inside brackets.
+
+#### Unusual tools
+
+Nothing in particular.
+
+#### Experience
+
+Part 1 was surprisingly quick. Part 2 is more complicated, and
+while searching for ABA I neglected to check carefully enough that
+I wasn't entering a bracket-enclosed string.
+In order to debug it I had to compare my output with that of
+[barnybug's solution on Reddit](https://www.reddit.com/r/adventofcode/comments/5gy1f2/2016_day_7_solutions/)
+to find an example IP that I was overcounting.
+Once I got to that point it was pretty easy to debug.
+
