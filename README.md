@@ -146,8 +146,8 @@ Otherwise, there's nothing chess-related in the puzzle.
 
 #### Unusual tools
 
-* Copied & pasted my implementation of the MD5 algorithm
-  from Day 4 of the 2015 Advent of Code.
+Copied & pasted my implementation of the MD5 algorithm
+from Day 4 of the 2015 Advent of Code.
 
 #### Experience
 
@@ -159,3 +159,23 @@ One observation that the puzzle was silent about (!!!):
 interesting hashes can sometimes try to overwrite
 characters you've already discovered.
 **That's a bad thing**; don't overwrite those characters.
+
+### 🔊 Day 6: Signals and Noise
+
+You've received a message to Santa. It uses a repetition code.
+
+In part 1, you decode the message by finding
+the most common character in each column.
+
+In part 2, you decode the message by finding
+the least common character in each column.
+
+#### Unusual tools
+
+Nothing in particular.
+
+#### Experience
+
+Pretty easy; nothing major to report, except that
+after the example, I expected the puzzle to turn into a real word,
+rather than gibberish.
