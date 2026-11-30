@@ -211,3 +211,42 @@ In order to debug it I had to compare my output with that of
 to find an example IP that I was overcounting.
 Once I got to that point it was pretty easy to debug.
 
+
+### 🪪 Day 8: Two-Factor Authentication
+
+You have to swipe a keycard on a screen to read
+the characters to type on a keypad to unlock a door.
+Unfortunately, the screen has been smashed, so
+you have to divine the characters by studying...
+**something**.
+
+In part 1, you count how many pixels would be lit
+after following the instructions.
+
+In part 2, you arrange the pixels to display the characters.
+
+#### Unusual tools
+
+This may (?) be the first time I used a discriminated record for the 2016 event.
+
+#### Experience
+
+Part 1 took me a while to write, because I was trying to get the types right.
+My first attempt gave a number that was too high, so
+I studied it a little more carefully and realized that,
+despite taking care to implement both the rectangles and the rotations correctly,
+I had completely botched both.
+
+So I implemented a version that also handles the example,
+and that helped me work out my issues very quickly.
+
+#### Future consideration
+
+Both rotations use a temporary array to store pixels that rotate off the screen.
+While implementing this, it occurred to me that
+it might be simpler simply to use a virtual screen
+whose dimensions double the actual screen, then copy and paste.
+I decided not to do that, but it might be worth an alternate solution.
+
+Another thing to consider would be an animation that shows
+the evolution of the screen.
