@@ -20,7 +20,8 @@ but Day 1 of AoC2016 is far better,
   * ♟️ [Day 5](#️-day-5-how-about-a-nice-game-of-chess): How About a Nice Game of Chess?
   * 🔊 [Day 6](#-day-6-signals-and-noise): Signals and Noise
   * 🖧 [Day 7](#-day-7-internet-protocol-version-7): Internet Protocol Version 7
-  
+  * 🪪 [Day 8](#-day-8-two-factor-authentication): Two-Factor Authentication
+  * 📦 [Day 9](#-day-9-explosives-in-cyberspace): Explosives in Cyberspace
 
 ## Problems in order of appearance
 
@@ -250,3 +251,35 @@ I decided not to do that, but it might be worth an alternate solution.
 
 Another thing to consider would be an animation that shows
 the evolution of the screen.
+
+### 📦 Day 9: Explosives in Cyberspace
+
+You come across a file that has been compressed using a simple format:
+markers indicate text that needs to be repeated.
+
+In part 1, you determine the size of the uncompressed file
+after decompressing it with a "greedy" algorithm,
+ignoring markers embedded within a string of text marked for repetition.
+
+In part 2, you determine the size of the uncompressed file
+after decompressing it with a "recursive" algorithm,
+so that markers embedded within a string of text marked for repetition
+are likewise used to repeat what follows.
+
+The name of this puzzle is due to how
+the text explodes in size after decompression.
+
+#### Unusual tools
+
+* The first appearance of very large numbers.
+  My answer required 34 bits, so I imagine Ada's default 32-bit size integers
+  would have choked on it.
+* Pretty sure you need recursion for Part 2.
+
+#### Experience
+
+Fun, and relatively easy!
+I had to do a little debugging in each part, but
+I worked out the recursive algorithm on my own, and
+once it worked on the examples, it worked on the puzzle.
+
