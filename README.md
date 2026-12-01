@@ -22,6 +22,7 @@ but Day 1 of AoC2016 is far better,
   * 🖧 [Day 7](#-day-7-internet-protocol-version-7): Internet Protocol Version 7
   * 🪪 [Day 8](#-day-8-two-factor-authentication): Two-Factor Authentication
   * 📦 [Day 9](#-day-9-explosives-in-cyberspace): Explosives in Cyberspace
+  * 🤖 [Day 10](#-day-10-balance-bots): Balance Bots
 
 ## Problems in order of appearance
 
@@ -282,4 +283,32 @@ Fun, and relatively easy!
 I had to do a little debugging in each part, but
 I worked out the recursive algorithm on my own, and
 once it worked on the examples, it worked on the puzzle.
+
+### 🤖 Day 10: Balance Bots
+
+Robots are handing numbered microchips to each other,
+and eventually depositing them in bins.
+
+In part 1, you work out which robot compares two particular microchips.
+
+In part 2, you compute the product of the chips deposited into bins 0, 1, and 2.
+
+#### Unusual tools
+
+Custom numerical types to distinguish Bins, Bots, and Chips.
+That proved useful, too: a compiler error saved my bacon on one occasion.
+
+#### Experience
+
+A bit frustrating when it didn't work:
+* I had issues allocating the correct number of bins and bots.
+  I solved that by determining the maxmimum value of each,
+  adding a first pass through the data for bots.
+* I had issues understanding the goal: how do we determine which bot
+  compares the two chips? In the end I went with the assumption
+  that the first bot to handle those two chips is the only bot to handle them,
+  or at least the only one that matters.
+
+Once I finished worrying over the types and implementing the logic,
+hwoever, everything worked out correctly on the first try.
 
