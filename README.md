@@ -23,6 +23,7 @@ but Day 1 of AoC2016 is far better,
   * 🪪 [Day 8](#-day-8-two-factor-authentication): Two-Factor Authentication
   * 📦 [Day 9](#-day-9-explosives-in-cyberspace): Explosives in Cyberspace
   * 🤖 [Day 10](#-day-10-balance-bots): Balance Bots
+  * ☢️ [Day 11](#️-day-11-radioisotope-thermoelectric-generators): Radioisotope Thermoelectric Generators
 
 ## Problems in order of appearance
 
@@ -311,4 +312,79 @@ A bit frustrating when it didn't work:
 
 Once I finished worrying over the types and implementing the logic,
 hwoever, everything worked out correctly on the first try.
+
+
+### ☢️ Day 11: Radioisotope Thermoelectric Generators
+
+You find yourself at the bottom of a column of four floors
+that contain radioactive thermoelectric generators
+that generate a shield when powered by a chip associated with the same element.
+Unfortunately, the chips aren't shielded yet, and will be fried
+if left in the same room as another generator without their own generator.
+
+In part 1, you determine the minimum number of steps required
+to move all chips and generators to the top floor.
+
+In part 2, you do the same after discovering that there are
+chips and generators for two more elements.
+
+#### Unusual tools
+
+* Custom types everywhere FTW!
+* Our first BFS for 2016!
+* A very unusual check for equivalent states! (see below)
+
+#### Experience
+
+What a nightmare. I really don't think this should have been a puzzle for day 11.
+The rules are a bit hard to follow; the states are complex --
+if a chip is on the same floor as a generator, then
+its own generator must also be present --
+regular BFS will take for ever, and -- worst of all --
+quite a lot of people managed to get the correct answer
+simply working it out by hand.
+
+Perhaps I'd have solved it eventually, but after 3-4 hours I gave up
+and looked at
+[the Reddit page of solutions and hints](https://www.reddit.com/r/adventofcode/comments/5hoia9/2016_day_11_solutions/).
+My jaw dropped upon reading p_tseng's hint for checking state equivalence
+-- we were expected to figure _that_ out on day 11?
+**How does one even implement that reasonably simply?**
+It's one of those things that's easier to put into words with an
+than to put into code.
+
+Perhaps there's a better way; I dunno.
+Some people mention A*, which I relearn often enough to forget it,
+so I didn't feel like re-learning it again,
+but in any case I don't remember seeing any mention of a good heuristic.
+
+After going to bed and mulling over it all night and day,
+I finally thought of a way to implement the state equivalence
+in a manner that's relatively simple:
+```text
+    if the first state's elevator is on a floor different from the second's
+    then
+       return false
+    for each element in the first state
+       for each object -- i.e., chip, generator
+          find where the element's object lies
+          if the chip is found
+             but the second state does not have a chip and generator
+                 in the same locations this one does
+                 (not necessarily of the same element)
+          then
+             return false
+    return true
+```
+A couple of notes on my approach:
+* I added a check for the elevator, since that would seem to be an essential
+  aspect of the state, though I don't remember that in the hint I read.
+* I added a check for whether the chip is found.
+  Originally I did that because I was running the example
+  as well as the puzzle for part 1, and
+  the example doesn't have as many elements.
+  That check turned out to be a godsend for part 2, where
+  we add even more elements.
+
+To sum it up: I hope day 12 ends up being a relief from day 11!
 
